@@ -242,8 +242,8 @@ function stampModal(st,n){const m=$('#modal');
   m.innerHTML=`<div class="mbox"><h2>蓋印章</h2><img class="stamp" src="img/w1_stamp.webp" alt="五感小達人印章"><div class="stars big">${stars(st)}</div>
   <p>你用了 ${n} 種感官。${st===3?'三粒星，真厲害！':st===2?'兩粒星，很好！下次試試用四種感官，再加心情結尾。':'一粒星。回去多加兩種感官，可以拿更多星星。'}</p>
   <p class="mut">一粒星：一至兩種感官　兩粒星：三種感官　三粒星：四種或以上，加心情結尾</p>
-  <div class="row"><button class="btn" id="mprt"><svg><use href="#prn"/></svg>打印我的作品</button><button class="btn pri" id="mok">好</button></div></div>`;
-  m.hidden=false;stopAudio();play('stamp');$('#mok').onclick=()=>{closeModal();go({v:'home'})};$('#mprt').onclick=()=>{closeModal();PRT={cards:false,ex12:false,ex3:false,write:false,mine:true,key:false};doPrint()};
+  <div class="row"><button class="btn" id="mdia" data-testid="to-diary"><svg><use href="#check"/></svg>存入小日記</button><button class="btn" id="mprt"><svg><use href="#prn"/></svg>打印我的作品</button><button class="btn pri" id="mok">好</button></div></div>`;
+  m.hidden=false;stopAudio();play('stamp');$('#mok').onclick=()=>{closeModal();go({v:'home'})};$('#mdia').onclick=()=>{if(!window.toDiary||!toDiary(S.write.topic,S.write.parts.join('').trim(),U.title))toast('未有作品可以存入');};$('#mprt').onclick=()=>{closeModal();PRT={cards:false,ex12:false,ex3:false,write:false,mine:true,key:false};doPrint()};
 }
 
 /* ---------- A4 打印 ---------- */

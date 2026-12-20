@@ -229,7 +229,7 @@ function stWrite(){
   <div class="preview"><h3>連成一段</h3><p id="pv"></p></div>
   <div class="ctrl"><button class="btn pri" id="wdone">寫好了，去檢查</button></div>`);
   const upd=i=>{const t=$('#w'+i);if(!t)return;const d=detect(t.value);$('#tb'+i).innerHTML=badges(d.f)+`<em class="${d.n>=tg.n?'ok':''}">${d.n>=tg.n?'達標':'用了 '+d.n+' 支'}</em>`};
-  const pv=()=>{$('#pv').textContent=W.lines.filter(s=>s.trim()).map(s=>/[。！？]$/.test(s.trim())?s.trim():s.trim()+'。').join('')||'（變長了的句子會在這裏連成一段）'};
+  const pv=()=>{$('#pv').textContent=W.lines.filter(s=>s.trim()).map(s=>/[。！？][」』]?$/.test(s.trim())?s.trim():s.trim()+'。').join('')||'（變長了的句子會在這裏連成一段）'};
   T.base.forEach((_,i)=>{const t=$('#w'+i);if(t){upd(i);t.oninput=()=>{W.lines[i]=t.value;save();upd(i);pv()}}});pv();
   $('#topic').onchange=e=>{const v=+e.target.value;if(W.lines.some(p=>p.trim())){e.target.value=W.topic;confirmBox('換題目會清除已寫的句子，確定嗎？',()=>{W.topic=v;W.lines=['','','',''];W.open=1;save();stWrite()});return}W.topic=v;save();stWrite()};
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{W.grade=b.dataset.g;save();stWrite()});
@@ -270,8 +270,8 @@ function stampModal(st,avg){const m=$('#modal');
   m.innerHTML=`<div class="mbox"><h2>蓋印章</h2><img class="stamp" src="img/w2_stamp.webp" alt="句子魔法師印章"><div class="stars big">${stars(st)}</div>
   <p>${st===3?'三粒星，你是句子魔法師！':st===2?'兩粒星，很好！下次每句試試用三支魔法棒。':'一粒星。回去每句多加一兩支魔法棒，可以拿更多星星。'}</p>
   <p class="mut">一粒星：每句一支　兩粒星：每句兩支　三粒星：每句三支，用了四種或以上</p>
-  <div class="row"><button class="btn" id="mprt"><svg><use href="#prn"/></svg>打印我的作品</button><button class="btn pri" id="mok">好</button></div></div>`;
-  m.hidden=false;stopAudio();play('stamp');$('#mok').onclick=()=>{closeModal();go({v:'home'})};$('#mprt').onclick=()=>{closeModal();PRT={cards:false,ex12:false,ex3:false,write:false,mine:true,key:false};doPrint()};
+  <div class="row"><button class="btn" id="mdia" data-testid="to-diary"><svg><use href="#check"/></svg>存入小日記</button><button class="btn" id="mprt"><svg><use href="#prn"/></svg>打印我的作品</button><button class="btn pri" id="mok">好</button></div></div>`;
+  m.hidden=false;stopAudio();play('stamp');$('#mok').onclick=()=>{closeModal();go({v:'home'})};$('#mdia').onclick=()=>{if(!window.toDiary||!toDiary(U.topics[S.write.topic].t,S.write.lines.map(s=>s.trim()).filter(Boolean).map(s=>/[。！？][」』]?$/.test(s)?s:s+'。').join(''),U.title))toast('未有作品可以存入');};$('#mprt').onclick=()=>{closeModal();PRT={cards:false,ex12:false,ex3:false,write:false,mine:true,key:false};doPrint()};
 }
 
 /* ---------- A4 打印 ---------- */
@@ -299,7 +299,7 @@ function buildPrint(){
   if(PRT.write){const T=U.topics[S.write.topic];pg.push(`<section class="a4p">${head('我來變一變')}<h1 class="pt">我來變一變：${esc(T.t)}</h1><img class="pimg" src="img/${T.img}.webp" alt="">
    <p class="pins">看看圖畫，把每句短句變長。小二每句最少用兩支魔法棒，小三最少用三支。</p>
    ${T.base.map((b,i)=>`<div class="p3 s-${TK[i]}"><b>${i+1}. ${esc(b)}</b>　<small>${T.hint[i].map(esc).join('、')}</small><div class="lines"><i></i><i></i></div></div>`).join('')}${foot}</section>`)}
-  if(PRT.mine){const T=U.topics[S.write.topic];const t=S.write.lines.filter(s=>s.trim()).map(s=>/[。！？]$/.test(s.trim())?s.trim():s.trim()+'。').join('');pg.push(`<section class="a4p mine">${head('我的作品')}<h1 class="pt">${esc(T.t)}</h1><p class="ptxt">${t?hlT(t):'（還未寫句子）'}</p>
+  if(PRT.mine){const T=U.topics[S.write.topic];const t=S.write.lines.filter(s=>s.trim()).map(s=>/[。！？][」』]?$/.test(s.trim())?s.trim():s.trim()+'。').join('');pg.push(`<section class="a4p mine">${head('我的作品')}<h1 class="pt">${esc(T.t)}</h1><p class="ptxt">${t?hlT(t):'（還未寫句子）'}</p>
    ${S.stamp?`<div class="pstamp"><img src="img/w2_stamp.webp" alt=""><div>${stars(S.stars)}<p>句子魔法師</p></div></div>`:''}${foot}</section>`)}
   if(PRT.key)pg.push(`<section class="a4p">${head('答案頁（家長用）')}<h1 class="pt">答案</h1><h3 class="pk">練習一</h3><p class="pkey">${U.ex1.map((q,i)=>`${i+1}. ${TN[q[3]]}`).join('　')}</p>
    <h3 class="pk">練習二</h3><p class="pkey">${U.ex2.map(([a,b,c],i)=>`${i+1}. ${c}`).join('　')}</p>
