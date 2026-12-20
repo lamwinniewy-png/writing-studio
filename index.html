@@ -4,33 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>三公仔寫作工作室 · 第1單元 五感觀察室</title>
+<title>三公仔寫作工作室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Iansui&display=swap" rel="stylesheet">
 <link rel="icon" href="img/f_susu.webp">
 <link rel="stylesheet" href="styles.css">
+<style>
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:6px}
+.ucard{display:flex;flex-direction:column;background:#fff;border:4px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .15s}
+.ucard:hover{transform:translateY(-3px)}
+.ucard img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ucard .ub{padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ucard small{font-size:14px;color:var(--ink-2)}
+.ucard b{font-family:var(--f-display);font-size:28px;color:var(--pink-d);line-height:1.2}
+.ucard p{font-size:16px}
+.ucard .st{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:14px;color:var(--mint-d)}
+.ucard .st img{width:44px;height:44px;aspect-ratio:1}
+.ucard .go{margin-top:8px;align-self:flex-start}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.soon div{background:#fff;border:3px dashed var(--line);border-radius:18px;padding:10px 12px;font-size:16px;color:var(--ink-2)}
+.soon div span{display:block;font-size:13px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
-<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
-<symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="star" viewBox="0 0 34 32"><path d="M17 2l4.3 9.2 10 1.2-7.4 6.9 2 9.9L17 24.3l-8.9 4.9 2-9.9-7.4-6.9 10-1.2z" fill="currentColor" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="prn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 9V3h10v6M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17M7 14h10v7H7z"/></symbol>
-<symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M14.5 14.5L20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
-<symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
 </defs></svg>
-<header class="top"><div class="top-in"><button class="brand" id="brand" aria-label="回到主頁"><img src="img/f_susu.webp" alt=""><span>三公仔寫作工作室</span></button><span class="unit">第1單元・五感觀察室</span></div></header>
-<main id="app" aria-live="polite"></main>
-<div id="toast" class="toast" role="status"></div>
-<div id="modal" class="modal" hidden></div>
-<div id="printdoc" aria-hidden="true"></div>
-<script src="content.js"></script>
-<script src="app.js"></script>
+<header class="top"><div class="top-in"><a class="brand" href="index.html" style="text-decoration:none"><img src="img/f_susu.webp" alt=""><span>三公仔寫作工作室</span></a><span class="unit">小二至小三</span></div></header>
+<main id="app">
+ <section class="hero"><img src="img/w1_open.webp" alt="Susu、Neko和Bobo在公園野餐"><div class="hero-copy"><span class="eyebrow">小二至小三・中文寫作</span><h1>三公仔寫作工作室</h1><p>跟 Susu、Neko 和 Bobo 一起，一個單元學一招寫作方法。</p></div></section>
+ <div class="crew"><div><img src="img/f_susu.webp" alt=""><span><b>Susu・五感小隊長</b>觀察、開頭和結尾</span></div><div><img src="img/f_neko.webp" alt=""><span><b>Neko・結構小導遊</b>句子、次序和段落</span></div><div><img src="img/f_bobo.webp" alt=""><span><b>Bobo・心情小偵探</b>人物、心情和自我檢查</span></div></div>
+ <h2 class="sec">選一個單元</h2>
+ <div class="units" id="units"></div>
+ <h2 class="sec">即將推出</h2>
+ <div class="soon">
+  <div><span>第3單元</span>聲音魔法</div><div><span>第4單元</span>靜態與動態</div><div><span>第5單元</span>移步換景地圖</div><div><span>第6單元</span>定點描寫</div>
+  <div><span>第7單元</span>開頭結尾百寶箱</div><div><span>第8單元</span>段落小橋</div><div><span>第9單元</span>故事山</div><div><span>第10單元</span>人物放大鏡</div>
+ </div>
+</main>
+<script>
+(function(){
+ var U=[
+  {href:'u1.html',img:'img/w1_open.webp',no:'第1單元',t:'五感觀察室',d:'用眼睛、耳朵、鼻子、舌頭和皮膚，寫出有畫面的句子。',key:'ws_u1_v1',stamp:'img/w1_stamp.webp',sn:'五感小達人'},
+  {href:'u2.html',img:'img/w2_open.webp',no:'第2單元',t:'句子變變變',d:'揮一揮五支魔法棒，把短短的句子變長、變生動。',key:'ws_u2_v1',stamp:'img/w2_stamp.webp',sn:'句子魔法師'}
+ ];
+ function st(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+ function stars(n){var h='';for(var i=0;i<3;i++)h+='<svg class="'+(i<n?'on':'')+'"><use href="#star"/></svg>';return '<span class="stars">'+h+'</span>'}
+ document.getElementById('units').innerHTML=U.map(function(u){var s=st(u.key),d=s.done?Object.keys(s.done).length:0;
+  return '<a class="ucard" href="'+u.href+'"><img src="'+u.img+'" alt=""><div class="ub"><small>'+u.no+'</small><b>'+u.t+'</b><p>'+u.d+'</p>'+
+  '<div class="st">'+(s.stamp?'<img src="'+u.stamp+'" alt="">已獲「'+u.sn+'」印章 '+stars(s.stars||0):'完成 '+d+' / 9 步')+'</div>'+
+  '<span class="btn pri go">'+(d?'繼續':'開始')+'</span></div></a>'}).join('');
+})();
+</script>
 </body>
 </html>

@@ -307,3 +307,5 @@ select{width:auto;font-size:18px;padding:6px 12px;margin-left:8px}
   body.printing>*:not(#printdoc){display:none!important}
   body.printing #printdoc{display:block!important;position:static;visibility:visible}
 }
+.topr{display:flex;align-items:center;gap:8px}
+.allu{font-size:14px;color:var(--pink-d);background:var(--pink-l);padding:2px 12px;border-radius:99px;text-decoration:none}
