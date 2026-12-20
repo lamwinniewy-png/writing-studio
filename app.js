@@ -1,4 +1,4 @@
-/* 三公仔寫作工作室 · 第1單元 五感觀察室 */
+/* 寫作工作室 · 第1單元 五感觀察室 */
 (function(){
 'use strict';
 const U=window.U1, $=s=>document.querySelector(s), app=$('#app');
@@ -257,7 +257,7 @@ function printModal(){const m=$('#modal');
 }
 function buildPrint(){
   const head=sub=>`<header class="ph"><div><span class="ph-st">五感觀察室</span><span class="ph-sub">${sub}</span></div><div class="ph-r">姓名：<i></i>日期：<i class="d"></i></div></header><div class="pbody">`;
-  const foot=`</div><footer class="pf">三公仔寫作工作室・第1單元・五感觀察室</footer>`;
+  const foot=`</div><footer class="pf">寫作工作室・第1單元・五感觀察室</footer>`;
   const pg=[];const box='<span class="bx"></span>';
   if(PRT.cards)pg.push(`<section class="a4p">${head('五感卡')}<h1 class="pt">五感卡：五個好幫手</h1><div class="pcards">${U.senses.map(s=>`<div class="pcard s-${s.k}"><img src="img/${s.img}.webp" alt=""><div><b>${s.v}（${s.n}）</b><p class="pq2">${esc(s.q)}</p><p class="pw2">${s.words.map(esc).join('、')}</p><p class="pe">例：${esc(s.ex)}</p></div></div>`).join('')}</div>${foot}</section>`);
   if(PRT.ex12)pg.push(`<section class="a4p">${head('練習一和練習二')}<h1 class="pt">練習一：感官偵探</h1><p class="pins">這句用了哪一種感官？在方格內剔選。（第11題要選兩個）</p>

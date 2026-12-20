@@ -1,4 +1,4 @@
-/* 三公仔寫作工作室 · 第5單元 移步換景地圖 */
+/* 寫作工作室 · 第5單元 移步換景地圖 */
 (function(){
 'use strict';
 const U=window.U5, $=s=>document.querySelector(s), app=$('#app');
@@ -283,7 +283,7 @@ function printModal(){const m=$('#modal');
 }
 function buildPrint(){
   const head=sub=>`<header class="ph"><div><span class="ph-st">移步換景地圖</span><span class="ph-sub">${sub}</span></div><div class="ph-r">姓名：<i></i>日期：<i class="d"></i></div></header><div class="pbody">`;
-  const foot=`</div><footer class="pf">三公仔寫作工作室・第5單元・移步換景地圖</footer>`;
+  const foot=`</div><footer class="pf">寫作工作室・第5單元・移步換景地圖</footer>`;
   const pg=[];const box='<span class="bx"></span>';const pm=s=>s.replace(MRX,'<b class="pmk m-$1">$2</b>');
   if(PRT.cards)pg.push(`<section class="a4p">${head('地圖工具卡')}<h1 class="pt">五件地圖工具</h1><div class="pcards">${U.tools.map(s=>`<div class="pcard s-${s.k}"><img src="img/${s.img}.webp" alt=""><div><b>${s.n}（${s.g}）：${esc(s.q)}</b><p class="pq2">${esc(s.tip)}</p><p class="pw2">${s.words.map(esc).join('、')}</p><p class="pe">${esc(s.base)} → ${pm(s.ex)}</p></div></div>`).join('')}</div>${foot}</section>`);
   if(PRT.ex12)pg.push(`<section class="a4p">${head('練習一和練習二')}<h1 class="pt">練習一：地圖偵探</h1><p class="pins">有底線的詞語屬於哪一件地圖工具？在方格內剔選。</p>
