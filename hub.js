@@ -1,7 +1,8 @@
 (function(){
  var U=[
   {href:'u1.html',img:'img/w1_open.webp',no:'第1單元',t:'五感觀察室',d:'用眼睛、耳朵、鼻子、舌頭和皮膚，寫出有畫面的句子。',key:'ws_u1_v1',stamp:'img/w1_stamp.webp',sn:'五感小達人'},
-  {href:'u2.html',img:'img/w2_open.webp',no:'第2單元',t:'句子變變變',d:'揮一揮五支魔法棒，把短短的句子變長、變生動。',key:'ws_u2_v1',stamp:'img/w2_stamp.webp',sn:'句子魔法師'}
+  {href:'u2.html',img:'img/w2_open.webp',no:'第2單元',t:'句子變變變',d:'揮一揮五支魔法棒，把短短的句子變長、變生動。',key:'ws_u2_v1',stamp:'img/w2_stamp.webp',sn:'句子魔法師'},
+  {href:'u3.html',img:'img/w3_open.webp',no:'第3單元',t:'聲音魔法',d:'打開五個聲音寶盒，把聽到的聲音寫進句子。',key:'ws_u3_v1',stamp:'img/w3_stamp.webp',sn:'聲音魔法師'}
  ];
  var store=null;try{store=window.localStorage}catch(e){}
  function st(k){try{return JSON.parse(store.getItem(k))||{}}catch(e){return {}}}
