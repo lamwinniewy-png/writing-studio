@@ -43,19 +43,6 @@
   <div><span>第7單元</span>開頭結尾百寶箱</div><div><span>第8單元</span>段落小橋</div><div><span>第9單元</span>故事山</div><div><span>第10單元</span>人物放大鏡</div>
  </div>
 </main>
-<script>
-(function(){
- var U=[
-  {href:'u1.html',img:'img/w1_open.webp',no:'第1單元',t:'五感觀察室',d:'用眼睛、耳朵、鼻子、舌頭和皮膚，寫出有畫面的句子。',key:'ws_u1_v1',stamp:'img/w1_stamp.webp',sn:'五感小達人'},
-  {href:'u2.html',img:'img/w2_open.webp',no:'第2單元',t:'句子變變變',d:'揮一揮五支魔法棒，把短短的句子變長、變生動。',key:'ws_u2_v1',stamp:'img/w2_stamp.webp',sn:'句子魔法師'}
- ];
- function st(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
- function stars(n){var h='';for(var i=0;i<3;i++)h+='<svg class="'+(i<n?'on':'')+'"><use href="#star"/></svg>';return '<span class="stars">'+h+'</span>'}
- document.getElementById('units').innerHTML=U.map(function(u){var s=st(u.key),d=s.done?Object.keys(s.done).length:0;
-  return '<a class="ucard" href="'+u.href+'"><img src="'+u.img+'" alt=""><div class="ub"><small>'+u.no+'</small><b>'+u.t+'</b><p>'+u.d+'</p>'+
-  '<div class="st">'+(s.stamp?'<img src="'+u.stamp+'" alt="">已獲「'+u.sn+'」印章 '+stars(s.stars||0):'完成 '+d+' / 9 步')+'</div>'+
-  '<span class="btn pri go">'+(d?'繼續':'開始')+'</span></div></a>'}).join('');
-})();
-</script>
+<script src="hub.js"></script>
 </body>
 </html>
