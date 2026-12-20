@@ -8,7 +8,8 @@
   {href:'u6.html',img:'img/w6_open.webp',no:'第6單元',t:'定點描寫',d:'站定在一個地方，由近到遠慢慢看，一個方向寫一句。',key:'ws_u6_v1',stamp:'img/w6_stamp.webp',sn:'定點小畫家'},
   {href:'u7.html',img:'img/w7_open.webp',no:'第7單元',t:'開頭結尾百寶箱',d:'打開百寶箱，用時地、提問、對話開頭，用感受和希望結尾。',key:'ws_u7_v1',stamp:'img/w7_stamp.webp',sn:'百寶箱小作家'},
   {href:'u8.html',img:'img/w8_open.webp',no:'第8單元',t:'段落小橋',d:'在句子和段落之間搭一道小橋，讓文章讀起來順暢。',key:'ws_u8_v1',stamp:'img/w8_stamp.webp',sn:'搭橋小工程師'},
-  {href:'u9.html',img:'img/w9_open.webp',no:'第9單元',t:'故事山',d:'開始、經過、難題、解決、結局，一起爬一座故事山。',key:'ws_u9_v1',stamp:'img/w9_stamp.webp',sn:'故事山登山家'}
+  {href:'u9.html',img:'img/w9_open.webp',no:'第9單元',t:'故事山',d:'開始、經過、難題、解決、結局，一起爬一座故事山。',key:'ws_u9_v1',stamp:'img/w9_stamp.webp',sn:'故事山登山家'},
+  {href:'u10.html',img:'img/w10_open.webp',no:'第10單元',t:'人物放大鏡',d:'用放大鏡看人物：外貌、動作、神態、語言、心理，把人寫活。',key:'ws_u10_v1',stamp:'img/w10_stamp.webp',sn:'人物放大師'}
  ];
  var store=null;try{store=window.localStorage}catch(e){}
  function st(k){try{return JSON.parse(store.getItem(k))||{}}catch(e){return {}}}
